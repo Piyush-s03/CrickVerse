@@ -9,78 +9,129 @@
 }
 
 body{
-  background: #0f172a;
   color: white;
+  overflow-x: hidden;
+
+  /* 🌌 PREMIUM DARK BACKGROUND */
+  background:
+    radial-gradient(circle at 20% 20%, rgba(99,102,241,0.18), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(236,72,153,0.12), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(34,211,238,0.10), transparent 50%),
+    linear-gradient(135deg, #05060a, #0a0f1c, #0f172a);
+
+  background-size: 200% 200%;
+  animation: bgMove 18s ease infinite;
 }
 
-/* MAIN APP */
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================= APP WRAPPER ================= */
 .app{
   width: 100%;
   overflow-x: hidden;
 }
 
-/* NAVBAR */
+/* ================= NAVBAR (APPLE + VERCEL STYLE) ================= */
 .navbar{
-  width: 100%;
-  padding: 18px 7%;
+  width: 92%;
+  margin: 15px auto;
+  padding: 14px 22px;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: fixed;
-  top: 0;
+
+  position: sticky;
+  top: 15px;
   z-index: 1000;
 
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  background: rgba(10, 12, 20, 0.55);
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
 }
 
 .logo{
-  font-size: 2rem;
-  color: #facc15;
+  font-size: 1.8rem;
   font-weight: 700;
+
+  background: linear-gradient(45deg,#facc15,#f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
+/* NAV LINKS */
 .nav-links{
   display: flex;
   list-style: none;
-  gap: 30px;
+  gap: 28px;
 }
 
 .nav-links a{
   text-decoration: none;
-  color: white;
-  font-size: 1rem;
-  transition: 0.3s;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.95rem;
+
+  transition: 0.3s ease;
+  position: relative;
 }
 
 .nav-links a:hover{
-  color: #facc15;
+  color: white;
 }
 
-.login-btn{
-  background: linear-gradient(45deg,#facc15,#f59e0b);
-  border: none;
-  padding: 12px 24px;
-  border-radius: 30px;
-  color: black;
-  font-weight: 600;
-  cursor: pointer;
+.nav-links a::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+
+  width: 0%;
+  height: 2px;
+
+  background: linear-gradient(90deg,#facc15,#f97316);
   transition: 0.3s;
 }
 
-.login-btn:hover{
-  transform: scale(1.05);
+.nav-links a:hover::after{
+  width: 100%;
 }
 
-/* HERO SECTION */
+/* LOGIN BUTTON */
+.login-btn{
+  background: linear-gradient(135deg,#facc15,#f97316);
+  border: none;
+  padding: 10px 20px;
+
+  border-radius: 999px;
+  color: black;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: 0.3s;
+  box-shadow: 0 10px 30px rgba(250,204,21,0.25);
+}
+
+.login-btn:hover{
+  transform: translateY(-2px);
+}
+
+/* ================= HERO ================= */
 .hero{
   width: 100%;
   height: 100vh;
 
   background:
-  linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
-  url("https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1974&auto=format&fit=crop");
+  linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.75)),
+  url("https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1974");
 
   background-size: cover;
   background-position: center;
@@ -93,210 +144,186 @@ body{
 
 .overlay h2{
   font-size: 4rem;
-  margin-bottom: 20px;
-  color: #fff;
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
 .overlay p{
-  font-size: 1.3rem;
-  color: #ddd;
-  margin-bottom: 35px;
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: rgba(255,255,255,0.75);
 }
 
+/* HERO BUTTONS */
 .hero-buttons{
+  margin-top: 30px;
   display: flex;
+  gap: 16px;
   justify-content: center;
-  gap: 20px;
 }
 
 .hero-buttons button{
   padding: 14px 28px;
-  border-radius: 30px;
+  border-radius: 999px;
   border: none;
-  font-size: 1rem;
   cursor: pointer;
+
   font-weight: 600;
   transition: 0.3s;
 }
 
 .hero-buttons button:first-child{
-  background: linear-gradient(45deg,#facc15,#f59e0b);
-  color: black;
+  background: linear-gradient(135deg,#facc15,#f97316);
 }
 
 .outline-btn{
   background: transparent;
-  border: 2px solid white !important;
+  border: 1px solid rgba(255,255,255,0.25);
   color: white;
 }
 
 .hero-buttons button:hover{
-  transform: translateY(-5px);
+  transform: translateY(-4px);
 }
 
-/* SECTION */
+/* ================= SECTION ================= */
 .section{
   padding: 110px 8%;
 }
 
 .section-title{
   text-align: center;
-  font-size: 2.7rem;
+  font-size: 2.5rem;
   margin-bottom: 50px;
-  color: #facc15;
+
+  background: linear-gradient(90deg,#facc15,#f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* SEARCH BOX */
+/* ================= SEARCH ================= */
 .search-box{
   display: flex;
   justify-content: center;
-  gap: 15px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .search-box input{
-  width: 400px;
-  padding: 15px;
-  border-radius: 12px;
-  border: none;
+  width: 380px;
+  padding: 14px 16px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+
+  background: rgba(255,255,255,0.04);
+  color: white;
+
   outline: none;
-  font-size: 1rem;
 }
 
 .search-box button{
-  padding: 15px 30px;
+  padding: 14px 24px;
+  border-radius: 14px;
+
   border: none;
-  border-radius: 12px;
-  background: #facc15;
-  font-weight: 600;
   cursor: pointer;
+
+  background: linear-gradient(135deg,#facc15,#f97316);
+  font-weight: 600;
 }
 
-.result-box{
-  margin-top: 40px;
-  text-align: center;
-  font-size: 1.2rem;
-}
-
-/* CARDS */
+/* ================= CARDS ================= */
 .cards{
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
-  gap: 30px;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 25px;
 }
 
 .card{
-  background: rgba(255,255,255,0.08);
-  border-radius: 20px;
-  padding: 25px;
-  backdrop-filter: blur(10px);
+  padding: 22px;
+  border-radius: 18px;
 
-  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
 
-  transition: 0.4s;
+  backdrop-filter: blur(18px);
+
+  transition: 0.3s;
 }
 
 .card:hover{
-  transform: translateY(-10px);
-  box-shadow: 0 10px 30px rgba(250,204,21,0.3);
+  transform: translateY(-8px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5);
 }
 
 .card h3{
-  margin-bottom: 15px;
   color: #facc15;
+  margin-bottom: 10px;
 }
 
 .card span{
-  color: #22c55e;
-  font-weight: 600;
+  color: #34d399;
 }
 
-.card img{
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 15px;
-  margin-bottom: 20px;
-}
-
-.card button{
-  width: 100%;
-  margin-top: 15px;
-  padding: 12px;
-  border: none;
-  border-radius: 10px;
-  background: #facc15;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* CONTACT */
+/* ================= CONTACT ================= */
 .contact-box{
-  max-width: 700px;
+  max-width: 650px;
   margin: auto;
 
-  background: rgba(255,255,255,0.08);
-  padding: 40px;
+  padding: 35px;
   border-radius: 20px;
 
-  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(18px);
 }
 
 .contact-box input,
 .contact-box textarea{
   width: 100%;
-  padding: 15px;
-  margin-bottom: 20px;
-  border: none;
-  outline: none;
-  border-radius: 12px;
-  font-size: 1rem;
-}
+  padding: 14px;
 
-.contact-box textarea{
-  height: 150px;
-  resize: none;
+  margin-bottom: 16px;
+  border-radius: 12px;
+
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03);
+
+  color: white;
 }
 
 .contact-box button{
   width: 100%;
-  padding: 15px;
+  padding: 14px;
+
   border: none;
-  border-radius: 12px;
-  background: linear-gradient(45deg,#facc15,#f59e0b);
-  font-size: 1rem;
+  border-radius: 14px;
+
+  background: linear-gradient(135deg,#facc15,#f97316);
   font-weight: 600;
-  cursor: pointer;
 }
 
-/* FOOTER */
+/* ================= FOOTER ================= */
 .footer{
-  background: #020617;
-  padding: 25px;
   text-align: center;
-  color: #ddd;
-  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 25px;
+
+  background: rgba(0,0,0,0.4);
+  border-top: 1px solid rgba(255,255,255,0.08);
 }
 
-/* RESPONSIVE */
+/* ================= RESPONSIVE ================= */
 @media(max-width:900px){
 
   .navbar{
     flex-direction: column;
-    gap: 20px;
-  }
-
-  .nav-links{
-    flex-wrap: wrap;
-    justify-content: center;
+    gap: 15px;
   }
 
   .overlay h2{
-    font-size: 2.5rem;
-  }
-
-  .overlay p{
-    font-size: 1rem;
+    font-size: 2.4rem;
   }
 
   .hero-buttons{
